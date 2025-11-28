@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Muthyala Nithya Kalyani Sudipthi | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio of Muthyala Nithya Kalyani Sudipthi - B.Tech ECE student, ServiceNow & UI/UX enthusiast." />
+  <style>
+    :root {
+      --bg: #020617;
+      --card-bg: #020617;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --text: #f9fafb;
+      --muted: #64748b;
+      --border: rgba(148, 163, 184, 0.4);
+      --shadow-soft: 0 20px 45px rgba(15, 23, 42, 0.9);
+      --radius-xl: 1.6rem;
+      --radius-lg: 1.2rem;
+      --radius-pill: 999px;
+      --transition-fast: 180ms ease-out;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #0f172a, #020617 55%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header / nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.9), transparent);
+      border-bottom: 1px solid rgba(30, 64, 175, 0.7);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4.25rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-avatar {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 0.95rem;
+      background: radial-gradient(circle at 30% 0%, #38bdf8, #4f46e5, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 14px 35px rgba(59, 130, 246, 0.55);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .brand-tagline {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      position: relative;
+      padding-bottom: 0.2rem;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #3b82f6, #a855f7);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-pill);
+      padding: 0.45rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        border-color var(--transition-fast), background var(--transition-fast),
+        color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(148, 163, 184, 0.85);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      border-color: transparent;
+      box-shadow: 0 18px 42px rgba(37, 99, 235, 0.55);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) translateZ(0);
+      box-shadow: 0 22px 55px rgba(67, 56, 202, 0.75);
+    }
+
+    .btn span.icon {
+      font-size: 1rem;
+      margin-left: 0.35rem;
+    }
+
+    .nav-toggle {
+      display: none;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .nav-menu {
+      display: none;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    /* Hero */
+    #hero {
+      padding: 3.4rem 0 2.8rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+      gap: 2.8rem;
+      align-items: center;
+    }
+
+    .hero-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.24rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.2), rgba(15, 23, 42, 0.9));
+      color: var(--muted);
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.25);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 3vw + 1rem, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 40rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .hero-quick-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+      margin-bottom: 2rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .hero-pill {
+      padding: 0.3rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+      margin-bottom: 2.3rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .hero-meta-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.68rem;
+      color: #6b7280;
+    }
+
+    .hero-meta-value {
+      font-weight: 500;
+    }
+
+    /* Hero right: big photo card */
+    .hero-right {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-photo-card {
+      position: relative;
+      border-radius: 2.4rem;
+      padding: 1rem 1rem 1.2rem;
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.2), rgba(15, 23, 42, 1));
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-soft);
+      max-width: 340px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 2rem;
+      padding: 3px;
+      background: conic-gradient(from 180deg, #38bdf8, #a855f7, #f97316, #38bdf8);
+      overflow: hidden;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 1.7rem;
+      background: radial-gradient(circle at 20% 0%, #0f172a, #020617);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-photo-glow {
+      position: absolute;
+      inset: auto 10% 6% auto;
+      width: 60%;
+      height: 40%;
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.1), transparent);
+      pointer-events: none;
+    }
+
+    .hero-photo-badge {
+      position: absolute;
+      top: 1.1rem;
+      left: 1.1rem;
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #e5e7eb;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-photo-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.25);
+    }
+
+    .hero-photo-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+    }
+
+    .hero-photo-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .hero-photo-role {
+      color: var(--muted);
+    }
+
+    .hero-photo-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    .hero-photo-tag {
+      font-size: 0.72rem;
+      padding: 0.16rem 0.6rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.95);
+      color: #cbd5f5;
+    }
+
+    .hero-photo-list {
+      margin-top: 0.35rem;
+      color: #9ca3af;
+      font-size: 0.8rem;
+      display: grid;
+      gap: 0.18rem;
+    }
+
+    .hero-photo-list strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section.section {
+      padding: 1.9rem 0 1.2rem;
+      scroll-margin-top: 5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.3rem;
+      gap: 1rem;
+    }
+
+    .section-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #6b7280;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .section-description {
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 480px;
+    }
+
+    /* Cards & grids */
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 0.96));
+      border: 1px solid rgba(51, 65, 81, 0.9);
+      padding: 1.1rem 1.15rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.16), transparent 55%);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.9);
+      border-color: rgba(96, 165, 250, 0.7);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-bottom: 0.5rem;
+      align-items: flex-start;
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .card-badge {
+      font-size: 0.7rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 1);
+      white-space: nowrap;
+    }
+
+    .card-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-body {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+    }
+
+    .card-body ul {
+      padding-left: 1.1rem;
+      margin-top: 0.4rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .card-body li::marker {
+      color: rgba(129, 140, 248, 0.9);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: #cbd5f5;
+    }
+
+    /* About */
+    /* (Uses .card) */
+
+    /* Skills */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.1fr);
+      gap: 1.25rem;
+    }
+
+    .skills-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .skill-group-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+      margin-bottom: 0.35rem;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .pill {
+      font-size: 0.74rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 1);
+      color: #e5e7eb;
+    }
+
+    .skills-highlight {
+      border-radius: var(--radius-lg);
+      border: 1px dashed rgba(148, 163, 184, 0.75);
+      padding: 0.85rem 0.95rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: rgba(2, 6, 23, 0.9);
+    }
+
+    .skills-highlight b {
+      color: #e5e7eb;
+    }
+
+    .skills-highlight ul {
+      margin-top: 0.4rem;
+      padding-left: 1.1rem;
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .skills-highlight li::marker {
+      color: rgba(251, 191, 36, 0.9);
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      gap: 0.8rem;
+      border-left: 1px solid rgba(55, 65, 81, 1);
+      padding-left: 1rem;
+      margin-left: 0.3rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 0.2rem;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.11rem;
+      top: 0.35rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 2px solid #60a5fa;
+      background: #020617;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
+    }
+
+    .timeline-title {
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .timeline-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.05rem;
+    }
+
+    .timeline-meta {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-body {
+      font-size: 0.82rem;
+      color: #e5e7eb;
+    }
+
+    /* Achievements / Certifications */
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.3fr);
+      gap: 1rem;
+    }
+
+    .list-compact {
+      font-size: 0.82rem;
+      color: #e5e7eb;
+      display: grid;
+      gap: 0.35rem;
+      padding-left: 1.1rem;
+    }
+
+    .list-compact li::marker {
+      color: rgba(251, 191, 36, 0.9);
+    }
+
+    /* Contact */
+    .contact-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.4fr);
+      gap: 1.1rem;
+    }
+
+    .contact-main {
+      font-size: 0.86rem;
+      color: #e5e7eb;
+    }
+
+    .contact-main p + p {
+      margin-top: 0.4rem;
+    }
+
+    .contact-main ul {
+      margin-top: 0.35rem;
+      padding-left: 1.1rem;
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .contact-highlight {
+      margin-top: 0.8rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(59, 130, 246, 0.7);
+      padding: 0.7rem 0.9rem;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.96));
+      font-size: 0.82rem;
+    }
+
+    .contact-detail-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(55, 65, 81, 1);
+      background: rgba(2, 6, 23, 0.98);
+      padding: 0.9rem 1rem;
+      font-size: 0.82rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .contact-value {
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .contact-value a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(30, 64, 175, 0.8);
+      margin-top: 2.4rem;
+    }
+
+    .footer-inner {
+      padding: 0.9rem 0 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-right {
+        order: -1;
+        margin-bottom: 1.6rem;
+      }
+
+      .skills-layout,
+      .two-col,
+      .contact-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .nav-menu {
+        position: absolute;
+        inset: 3.6rem 1rem auto 1rem;
+        border-radius: 1.1rem;
+        background: rgba(15, 23, 42, 0.98);
+        border: 1px solid rgba(30, 64, 175, 0.9);
+        padding: 0.65rem 0.8rem 0.9rem;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.95);
+        display: none;
+      }
+
+      .nav-menu.open {
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .nav-menu a {
+        font-size: 0.86rem;
+        padding: 0.3rem 0.4rem;
+        border-radius: 0.6rem;
+        color: #e5e7eb;
+      }
+
+      .nav-menu a:hover {
+        background: rgba(15, 23, 42, 0.9);
+      }
+
+      .nav-menu .menu-cta {
+        margin-top: 0.45rem;
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+      }
+
+      #hero {
+        padding-top: 2.7rem;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2.2rem;
+      }
+
+      .card,
+      .hero-photo-card {
+        padding: 1rem;
+      }
+
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .skills-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="nav-brand">
+          <div class="brand-avatar">N</div>
+          <div class="brand-text">
+            <span class="brand-name">Nithya&nbsp;Muthyala</span>
+            <span class="brand-tagline">B.Tech ECE · Aspiring SWE</span>
+          </div>
+        </div>
+
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+        </div>
+
+        <div class="nav-cta">
+          <a class="btn btn-outline" href="#contact">Contact</a>
+          <a class="btn btn-primary" href="#projects">
+            View Projects <span class="icon">↗</span>
+          </a>
+        </div>
+
+        <button class="nav-toggle" aria-label="Toggle navigation" id="navToggle">☰</button>
+      </nav>
+
+      <!-- Mobile menu -->
+      <div class="nav-menu" id="navMenu">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <div class="menu-cta">
+          <a class="btn btn-outline" href="#contact">Contact</a>
+          <a class="btn btn-primary" href="#projects">Projects</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <!-- Hero -->
+    <section id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Right: big photo -->
+          <div class="hero-right">
+            <article class="hero-photo-card">
+              <div class="hero-photo-frame">
+                <div class="hero-photo-inner">
+                  <!-- 🔴 Put your photo file here (profile.jpg) in same folder -->
+                  <img src="nithu.jpg" alt="Muthyala Nithya Kalyani Sudipthi" class="hero-photo-img" />
+                  <div class="hero-photo-badge">
+                    
+                    
+                  </div>
+                  <div class="hero-photo-glow"></div>
+                </div>
+              </div>
+
+              <div class="hero-photo-meta">
+                <div>
+                  <div class="hero-photo-name">Muthyala Nithya Kalyani Sudipthi</div>
+                  <div class="hero-photo-role">B.Tech ECE · Aditya Engineering College</div>
+                </div>
+                <div class="hero-photo-tags">
+                  <span class="hero-photo-tag">ServiceNow Intern</span>
+                  <span class="hero-photo-tag">UI/UX Intern</span>
+                  <span class="hero-photo-tag">Frontend Dev</span>
+                </div>
+                <div class="hero-photo-list">
+                  <span><strong>CGPA:</strong> 8.24</span>
+                  <span><strong>Problem Solving:</strong> 400+ problems on CodeChef</span>
+                  <span><strong>Highlights:</strong> 5★ C & 5★ SQL on HackerRank</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Left: text -->
+          <div class="hero-left">
+            <div class="hero-chip-row">
+              <div class="chip">
+                <span class="chip-dot"></span>
+                Actively learning & building
+              </div>
+              <div class="chip">
+                ServiceNow · UI/UX · Web Dev
+              </div>
+            </div>
+
+            <h1 class="hero-title">
+              Hi, I’m <span class="highlight">Muthyala Nithya<br />Kalyani Sudipthi</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              B.Tech Electronics & Communication Engineering student with hands-on
+              experience in <b>ServiceNow</b>, <b>UI/UX design</b>, and <b>front-end web
+              development</b>. I enjoy turning ideas into clear, usable products and
+              improving a little every single day.
+            </p>
+
+            <div class="hero-quick-info">
+              <span class="hero-pill">📍 Hyderabad, India</span>
+              <span class="hero-pill">🎓 CGPA: <b>8.24</b></span>
+              <span class="hero-pill">🧩 400+ problems on CodeChef</span>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">
+                Let’s Connect <span class="icon">✉</span>
+              </a>
+              <a href="#projects" class="btn btn-outline">
+                See My Work
+              </a>
+            </div>
+
+            <div class="hero-meta">
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">Core Focus</span>
+                <span class="hero-meta-value">Software Development · ServiceNow · Frontend</span>
+              </div>
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">Exploring</span>
+                <span class="hero-meta-value">Internships · Projects · Hackathons</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-eyebrow">About</span>
+            <h2 class="section-title">A quick intro</h2>
+          </div>
+          <p class="section-description">
+            A motivated learner who enjoys exploring new tools and applying them in
+            real projects — from ServiceNow portals to UI/UX designs and web apps.
+          </p>
+        </div>
+
+        <article class="card">
+          <div class="card-body">
+            <p>
+              I’m currently pursuing my <b>Bachelor of Technology in Electronics and
+              Communication</b> at <b>Aditya Engineering College</b> (2023–2027) with a CGPA of
+              <b>8.24</b>.
+            </p>
+            <p style="margin-top: 0.5rem;">
+              I love:
+            </p>
+            <ul>
+              <li>Building <b>student-focused tools</b> like support portals and trackers.</li>
+              <li>Designing <b>simple, clean interfaces</b> that are easy to understand.</li>
+              <li>Practicing <b>problem solving</b> on CodeChef and HackerRank.</li>
+            </ul>
+            <p style="margin-top: 0.5rem;">
+              My approach is simple: learn something new, apply it in a project, then
+              refine based on feedback and mistakes.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-eyebrow">Skills</span>
+            <h2 class="section-title">Tech stack & strengths</h2>
+          </div>
+          <p class="section-description">
+            A mix of programming, platforms and design — focused on building useful,
+            student-centric applications.
+          </p>
+        </div>
+
+        <div class="skills-layout">
+          <div class="card">
+            <div class="skills-columns">
+              <div>
+                <div class="skill-group-title">Programming</div>
+                <div class="pill-list">
+                  <span class="pill">Python</span>
+                  <span class="pill">C</span>
+                  <span class="pill">Problem Solving</span>
+                </div>
+              </div>
+              <div>
+                <div class="skill-group-title">Web & UI</div>
+                <div class="pill-list">
+                  <span class="pill">HTML</span>
+                  <span class="pill">CSS</span>
+                  <span class="pill">JavaScript</span>
+                  <span class="pill">UI/UX Basics</span>
+                  <span class="pill">Wireframing</span>
+                  <span class="pill">Prototyping</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 0.9rem;" class="skills-columns">
+              <div>
+                <div class="skill-group-title">Platforms</div>
+                <div class="pill-list">
+                  <span class="pill">ServiceNow (ITSM)</span>
+                  <span class="pill">Custom Tables & Forms</span>
+                  <span class="pill">Role-based Access</span>
+                </div>
+              </div>
+              <div>
+                <div class="skill-group-title">Databases & Tools</div>
+                <div class="pill-list">
+                  <span class="pill">SQL</span>
+                  <span class="pill">CodeChef</span>
+                  <span class="pill">HackerRank</span>
+                  <span class="pill">Figma / Adobe XD</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skills-highlight">
+            <b>Certifications & Highlights:</b>
+            <ul>
+              <li>Python – CodeChef.</li>
+              <li>ServiceNow micro-certification.</li>
+              <li>NPTEL certification in IoT.</li>
+              <li>Tata Forage virtual experience.</li>
+              <li>5★ badge in C and 5★ badge in SQL on HackerRank.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-eyebrow">Projects</span>
+            <h2 class="section-title">What I’ve built so far</h2>
+          </div>
+          <p class="section-description">
+            Practical work focused on student support, usability and core web concepts.
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <!-- Student Tech Support Portal -->
+          <article class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title">Student Tech Support Portal</h3>
+                <p class="card-subtitle">ServiceNow · ITSM · Role-based access</p>
+              </div>
+              <span class="card-badge">ServiceNow</span>
+            </div>
+            <p class="card-meta">
+              Designed and implemented as a ServiceNow project focusing on student issues.
+            </p>
+            <div class="card-body">
+              <ul>
+                <li>Built a dedicated portal for students to raise and track technical issues.</li>
+                <li>Configured <b>custom tables</b> and <b>forms</b> to capture ticket details.</li>
+                <li>Implemented <b>role-based access</b> to separate student and admin views.</li>
+                <li>Used core ITSM features without Service Catalog or Workflow modules.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">ServiceNow Platform</span>
+                <span class="tag">ITSM</span>
+                <span class="tag">Custom Tables</span>
+                <span class="tag">Role-based Access</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- E-commerce Website -->
+          <article class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title">E-commerce Website Layout</h3>
+                <p class="card-subtitle">HTML/CSS/JS · Academic project</p>
+              </div>
+              <span class="card-badge">Frontend</span>
+            </div>
+            <p class="card-meta">
+              A simple front-end e-commerce design focusing on layout and user flow.
+            </p>
+            <div class="card-body">
+              <ul>
+                <li>Created pages for <b>product listing</b> and <b>product details</b>.</li>
+                <li>Practiced responsive layout, navigation and content organization.</li>
+                <li>Structured sections for products, descriptions, prices and actions.</li>
+                <li>Used basic JavaScript for interactions and navigation behavior.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Responsive Layout</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-eyebrow">Experience</span>
+            <h2 class="section-title">Internships & real-world learning</h2>
+          </div>
+          <p class="section-description">
+            Exposure to ServiceNow development and user-centered design through internships.
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-title">ServiceNow Intern</div>
+                <div class="timeline-subtitle">Technical Hub – Andhra Pradesh, India</div>
+                <div class="timeline-meta">May 2025 – June 2025</div>
+                <div class="timeline-body">
+                  <ul>
+                    <li>Developed a <b>student tech support portal</b> on ServiceNow.</li>
+                    <li>Configured <b>custom forms</b> and <b>tables</b> for incident management.</li>
+                    <li>Implemented <b>role-based access</b> for students and admins.</li>
+                    <li>Strengthened understanding of <b>ITSM</b> and ServiceNow development.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-title">UI/UX Intern</div>
+                <div class="timeline-subtitle">ShadowFox – India</div>
+                <div class="timeline-meta">Nov 2025 – Nov 2025</div>
+                <div class="timeline-body">
+                  <ul>
+                    <li>Worked on UI/UX projects from <b>research</b> to <b>wireframes</b> and <b>prototypes</b>.</li>
+                    <li>Designed intuitive interfaces using tools like <b>Figma</b> / <b>Adobe XD</b>.</li>
+                    <li>Improved usability using <b>user-centered design principles</b>.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-eyebrow">Education</span>
+            <h2 class="section-title">Academic background</h2>
+          </div>
+          <p class="section-description">
+            A strong ECE foundation plus software-oriented skills for tech roles.
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title">Aditya Engineering College</h3>
+                <p class="card-subtitle">Bachelor of Technology · Electronics and Communication</p>
+              </div>
+              <span class="card-badge">2023 – 2027</span>
+            </div>
+            <div class="card-body">
+              <p><b>CGPA:</b> 8.24</p>
+              <p style="margin-top: 0.4rem;">
+                Exploring both core ECE and software development to create a balanced profile
+                for software and tech roles.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title">Kakatiya Junior College</h3>
+                <p class="card-subtitle">Intermediate</p>
+              </div>
+              <span class="card-badge">Aug 2021 – May 2023</span>
+            </div>
+            <div class="card-body">
+              <p><b>Percentage:</b> 95.6%</p>
+              <p style="margin-top: 0.4rem;">
+                Built the discipline and consistency that now helps in engineering,
+                coding and project work.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-eyebrow">Achievements</span>
+            <h2 class="section-title">Certifications & milestones</h2>
+          </div>
+          <p class="section-description">
+            Small wins that show consistency in learning and problem solving.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <article class="card">
+            <h3 class="card-title" style="margin-bottom: 0.4rem;">Coding & Competitive Programming</h3>
+            <ul class="list-compact">
+              <li>Solved <b>400+ problems</b> on CodeChef.</li>
+              <li>Earned <b>5★ golden badge in C</b> on HackerRank.</li>
+              <li>Earned <b>5★ golden badge in SQL</b> on HackerRank.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title" style="margin-bottom: 0.4rem;">Courses & Certifications</h3>
+            <ul class="list-compact">
+              <li><b>Python</b> – CodeChef.</li>
+              <li><b>ServiceNow micro-certification</b>.</li>
+              <li><b>NPTEL</b> – Internet of Things (IoT).</li>
+              <li><b>Tata Forage</b> – virtual experience program.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-eyebrow">Contact</span>
+            <h2 class="section-title">Let’s work together</h2>
+          </div>
+          <p class="section-description">
+            Open to internships, student programs and project collaborations in
+            software development, ServiceNow and UI/UX.
+          </p>
+        </div>
+
+        <div class="contact-panel">
+          <div class="contact-main">
+            <p>
+              If my profile matches what you’re looking for, I’d love to connect and
+              discuss opportunities.
+            </p>
+            <p>
+              I’m especially interested in roles where I can:
+            </p>
+            <ul>
+              <li>Contribute to <b>student-facing tools</b> and portals.</li>
+              <li>Work on <b>ServiceNow</b> or web-based applications.</li>
+              <li>Improve <b>user experience</b> through design and feedback.</li>
+            </ul>
+
+            <div class="contact-highlight">
+              Prefer email or LinkedIn for the first contact.
+              I usually respond within a reasonable time.
+            </div>
+          </div>
+
+          <aside class="contact-detail-card">
+            <div class="contact-row">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">
+                <a href="mailto:muthyalanithya3@gmail.com">muthyalanithya3@gmail.com</a>
+              </span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Phone</span>
+              <span class="contact-value">
+                <a href="tel:+916281889689">+91&nbsp;62818&nbsp;89689</a>
+              </span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Location</span>
+              <span class="contact-value">Hyderabad, India</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">
+                <!-- 🔴 Change # to your actual LinkedIn URL -->
+                <a href="#" target="_blank" rel="noopener">linkedin.com/in/nithya-muthyala</a>
+              </span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>© <span id="year"></span> Muthyala Nithya Kalyani Sudipthi. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="#hero">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById("navToggle");
+  const navMenu = document.getElementById("navMenu");
+
+  navToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("open");
+  });
+
+  navMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navMenu.classList.remove("open");
+    });
+  });
+
+  // Dynamic year
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
